@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumah Baca Ceria — English for Kids (Demo)</title>
+<meta name="description" content="Rumah Baca dengan kelas bahasa Inggris dasar untuk anak TK sampai SD. Belajar sambil bermain, bernyanyi, dan membaca cerita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8EC; --ink:#2B2A4C; --muted:#6B6A86;
+    --sun:#FFC83D; --coral:#FF7A59; --leaf:#3DBE8B; --sky:#4AA8FF; --grape:#8E6CEF;
+    --card:#FFFFFF; --radius:22px; --shadow:0 10px 30px rgba(43,42,76,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  h1,h2,h3,.brand{font-family:'Baloo 2',cursive;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .demo-bar{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:6px 12px}
+  .demo-bar b{color:var(--sun)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:2px dashed #F1E3C8}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:1.45rem;font-weight:800;text-decoration:none}
+  .brand .logo{width:42px;height:42px;border-radius:14px;background:var(--coral);display:grid;place-items:center;color:#fff;font-size:1.3rem;transform:rotate(-6deg)}
+  .brand small{display:block;font-family:'Nunito';font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .menu{display:flex;gap:22px;list-style:none}
+  .menu a{text-decoration:none;font-weight:700;color:var(--muted)}
+  .menu a:hover{color:var(--coral)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;padding:11px 22px;border-radius:999px;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:var(--coral);color:#fff;box-shadow:0 6px 0 #D95A3C}
+  .btn-main:active{transform:translateY(3px);box-shadow:0 2px 0 #D95A3C}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #E8DCC4}
+  .burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:56px 0 70px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:#fff;border:2px solid var(--sun);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+  .hero h1 .hl{color:var(--coral)}
+  .hero h1 .hl2{color:var(--sky)}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);margin:16px 0 26px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+  .hero-stats div b{display:block;font-family:'Baloo 2';font-size:1.8rem;color:var(--leaf)}
+  .hero-stats div span{font-size:.9rem;color:var(--muted)}
+  .hero-art{position:relative;aspect-ratio:1/1}
+  .blob{position:absolute;inset:6%;background:var(--sun);border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 9s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:58% 42% 38% 62%/55% 59% 41% 45%}}
+  .book{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:9rem;filter:drop-shadow(0 10px 10px rgba(0,0,0,.12))}
+  .float{position:absolute;background:#fff;border-radius:16px;padding:8px 14px;font-family:'Baloo 2';font-weight:800;font-size:1.4rem;box-shadow:var(--shadow);animation:bob 3.5s ease-in-out infinite}
+  .float.a{top:8%;left:4%;color:var(--coral)}
+  .float.b{top:16%;right:2%;color:var(--sky);animation-delay:.6s}
+  .float.c{bottom:12%;left:0;color:var(--leaf);animation-delay:1.2s}
+  .float.d{bottom:4%;right:10%;color:var(--grape);animation-delay:1.8s}
+  @keyframes bob{50%{transform:translateY(-12px)}}
+
+  section{padding:72px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 42px}
+  .sec-head .kicker{font-weight:800;color:var(--coral);letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:6px 0 10px}
+  .sec-head p{color:var(--muted)}
+
+  /* PROGRAM */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);position:relative;border-top:8px solid var(--c)}
+  .card .ico{width:58px;height:58px;border-radius:18px;background:color-mix(in srgb,var(--c) 18%,white);display:grid;place-items:center;font-size:1.8rem;margin-bottom:14px}
+  .card h3{font-size:1.45rem}
+  .card .age{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:2px 12px;margin:6px 0 12px}
+  .card ul{list-style:none;color:var(--muted)}
+  .card li{padding-left:24px;position:relative;margin:6px 0}
+  .card li::before{content:"★";position:absolute;left:0;color:var(--c)}
+
+  /* PLAY */
+  .play{background:var(--ink);color:#fff;border-radius:36px;margin:0 20px}
+  .play .sec-head p{color:#C9C8E3}
+  .play .sec-head .kicker{color:var(--sun)}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .tab{background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;font-family:'Baloo 2';font-weight:700;font-size:1rem;padding:8px 18px;border-radius:999px;cursor:pointer}
+  .tab.active{background:var(--sun);color:var(--ink)}
+  .flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .flash{perspective:800px;height:160px;cursor:pointer;background:none;border:0;font:inherit;color:inherit}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:10px}
+  .front{background:#fff;color:var(--ink);font-size:3.6rem}
+  .front small{font-size:.8rem;color:var(--muted);font-weight:700}
+  .back{background:var(--coral);color:#fff;transform:rotateY(180deg)}
+  .back b{font-family:'Baloo 2';font-size:1.7rem}
+  .back span{font-size:.9rem;opacity:.9}
+  .play-note{text-align:center;color:#C9C8E3;margin-top:22px;font-size:.92rem}
+
+  /* QUIZ */
+  .quiz{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px;max-width:620px;margin:0 auto;text-align:center}
+  .quiz .q-emoji{font-size:5rem;line-height:1.2}
+  .quiz .q-text{font-family:'Baloo 2';font-size:1.4rem;margin:6px 0 18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{background:var(--cream);border:3px solid #F1E3C8;border-radius:16px;padding:14px;font-family:'Baloo 2';font-weight:700;font-size:1.25rem;cursor:pointer;color:var(--ink)}
+  .opt:hover{border-color:var(--sky)}
+  .opt.right{background:#E3F8EE;border-color:var(--leaf)}
+  .opt.wrong{background:#FFE9E3;border-color:var(--coral)}
+  .q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-weight:700}
+  .stars{color:var(--sun);font-size:1.3rem;letter-spacing:2px}
+
+  /* SCHEDULE */
+  .sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .slot{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center}
+  .slot .day{min-width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:1.05rem;text-align:center;line-height:1.1}
+  .slot h4{font-family:'Baloo 2';font-size:1.15rem}
+  .slot p{color:var(--muted);font-size:.92rem}
+
+  /* WHY */
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why div{text-align:center;padding:22px 14px}
+  .why .e{font-size:2.6rem}
+  .why h4{font-family:'Baloo 2';font-size:1.15rem;margin:8px 0 4px}
+  .why p{color:var(--muted);font-size:.92rem}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+  .ph{border-radius:18px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;text-align:center;padding:10px}
+  .ph span{font-size:2.4rem}
+  .ph.big{grid-column:span 2;grid-row:span 2}
+  .ph.big span{font-size:4rem}
+
+  /* REGISTER */
+  .reg{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .reg-info h2{font-size:2.2rem;margin-bottom:12px}
+  .reg-info p{color:var(--muted);margin-bottom:18px}
+  .contact li{list-style:none;margin:10px 0;font-weight:700;display:flex;gap:10px}
+  form{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:2px solid #EFE4CF;border-radius:14px;font:inherit;background:var(--cream)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+  form .btn{width:100%;justify-content:center;margin-top:18px}
+  .form-note{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center}
+
+  footer{background:var(--ink);color:#C9C8E3;padding:34px 0;margin-top:40px;text-align:center;font-size:.92rem}
+  footer .brand{justify-content:center;color:#fff;margin-bottom:8px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.reg{grid-template-columns:1fr}
+    .hero-art{max-width:380px;margin:0 auto}
+    .cards{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--cream);padding:18px 20px;border-bottom:2px dashed #F1E3C8}
+    .menu.open{display:flex}
+    .burger{display:block}
+    nav .btn-main.nav-cta{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">🛠️ <b>Template demo</b> — nama, foto, jadwal, dan kontak masih contoh, bisa diganti sesuai Rumah Baca Anda.</div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="brand"><span class="logo">📖</span><span>Rumah Baca Ceria<small>ENGLISH FOR KIDS</small></span></a>
+      <ul class="menu" id="menu">
+        <li><a href="#program">Program</a></li>
+        <li><a href="#main">Ayo Main</a></li>
+        <li><a href="#jadwal">Jadwal</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#daftar">Daftar</a></li>
+      </ul>
+      <a href="#daftar" class="btn btn-main nav-cta">Daftar Sekarang</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">🌱 Untuk anak TK – SD</span>
+      <h1>Hello, Friends! <br><span class="hl">Belajar Inggris</span> itu <span class="hl2">seru!</span></h1>
+      <p class="lead">Di Rumah Baca Ceria, anak-anak belajar bahasa Inggris dasar lewat lagu, permainan, kartu bergambar, dan cerita bergambar — dalam suasana hangat seperti di rumah sendiri.</p>
+      <div class="hero-cta">
+        <a href="#daftar" class="btn btn-main">✏️ Daftar Kelas</a>
+        <a href="#main" class="btn btn-ghost">🎮 Coba Belajar</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b><span>Level kelas</span></div>
+        <div><b>200+</b><span>Buku cerita</span></div>
+        <div><b>Maks 10</b><span>Anak per kelas</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="book">📚</div>
+      <div class="float a">ABC</div>
+      <div class="float b">Hello!</div>
+      <div class="float c">🍎 Apple</div>
+      <div class="float d">1 2 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Program Kelas</div>
+      <h2>Sesuai usia &amp; kemampuan anak</h2>
+      <p>Setiap level dirancang agar anak nyaman, tidak terburu-buru, dan percaya diri berbicara.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal" style="--c:var(--leaf)">
+        <div class="ico">🧸</div>
+        <h3>Little Stars</h3>
+        <span class="age">TK A – TK B (4–6 th)</span>
+        <ul>
+          <li>Alphabet song &amp; phonics dasar</li>
+          <li>Warna, angka 1–10, hewan</li>
+          <li>Salam &amp; kalimat sapaan</li>
+          <li>Mewarnai &amp; gerak lagu</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--c:var(--sky)">
+        <div class="ico">🚀</div>
+        <h3>Young Explorers</h3>
+        <span class="age">SD Kelas 1–3 (6–9 th)</span>
+        <ul>
+          <li>Kosakata sehari-hari (rumah, sekolah, makanan)</li>
+          <li>Membaca kata &amp; kalimat pendek</li>
+          <li>Percakapan sederhana berpasangan</li>
+          <li>Story time dengan buku bergambar</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--c:var(--grape)">
+        <div class="ico">🏆</div>
+        <h3>Super Readers</h3>
+        <span class="age">SD Kelas 4–6 (9–12 th)</span>
+        <ul>
+          <li>Membaca cerita pendek berbahasa Inggris</li>
+          <li>Menulis kalimat &amp; paragraf sederhana</li>
+          <li>Show &amp; tell / presentasi mini</li>
+          <li>Persiapan pelajaran Inggris di sekolah</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY: FLASHCARDS -->
+<section id="main" class="play">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Ayo Main!</div>
+      <h2>Kartu Kata Ajaib ✨</h2>
+      <p>Ketuk kartunya untuk melihat kata bahasa Inggris dan mendengar cara mengucapkannya.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="flash-grid" id="flash"></div>
+    <p class="play-note">🔊 Suara memakai fitur bawaan browser — pastikan volume HP/laptop menyala.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="kuis">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Mini Quiz</div>
+      <h2>Tebak gambarnya!</h2>
+      <p>Pilih kata bahasa Inggris yang benar. Kumpulkan bintang sebanyak-banyaknya!</p>
+    </div>
+    <div class="quiz reveal">
+      <div class="q-emoji" id="qEmoji">🐱</div>
+      <div class="q-text">What is this?</div>
+      <div class="opts" id="qOpts"></div>
+      <div class="q-foot">
+        <span id="qCount">Soal 1/5</span>
+        <span class="stars" id="qStars"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="jadwal" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Jadwal Kelas</div>
+      <h2>Kapan kita belajar?</h2>
+      <p>Satu sesi 60 menit. Jadwal di bawah adalah contoh dan bisa disesuaikan.</p>
+    </div>
+    <div class="sched">
+      <div class="slot reveal" style="--c:var(--leaf)"><div class="day">SEN<br>RAB</div><div><h4>Little Stars</h4><p>15.00 – 16.00 WIB</p></div></div>
+      <div class="slot reveal" style="--c:var(--sky)"><div class="day">SEL<br>KAM</div><div><h4>Young Explorers</h4><p>15.30 – 16.30 WIB</p></div></div>
+      <div class="slot reveal" style="--c:var(--grape)"><div class="day">JUM<br>SAB</div><div><h4>Super Readers</h4><p>16.00 – 17.00 WIB</p></div></div>
+      <div class="slot reveal" style="--c:var(--coral)"><div class="day">MIN</div><div><h4>Story Time &amp; Baca Bebas</h4><p>09.00 – 11.00 WIB · terbuka untuk umum</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Kenapa Rumah Baca Ceria?</div>
+      <h2>Belajar dengan hati senang</h2>
+    </div>
+    <div class="why">
+      <div class="reveal"><div class="e">🎵</div><h4>Lagu &amp; Gerak</h4><p>Kosakata lebih mudah diingat lewat nyanyian dan gerakan.</p></div>
+      <div class="reveal"><div class="e">📚</div><h4>Pojok Baca</h4><p>Koleksi buku cerita anak dwibahasa yang bisa dipinjam.</p></div>
+      <div class="reveal"><div class="e">👩‍🏫</div><h4>Kelas Kecil</h4><p>Maksimal 10 anak agar setiap anak mendapat perhatian.</p></div>
+      <div class="reveal"><div class="e">📝</div><h4>Laporan Rutin</h4><p>Orang tua menerima catatan perkembangan anak tiap bulan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeri" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Galeri Kegiatan</div>
+      <h2>Keseruan di Rumah Baca</h2>
+      <p>Kotak-kotak ini tempat foto kegiatan — tinggal diganti dengan foto asli.</p>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph big" style="--c:var(--coral)"><span>📖</span>Story Time bersama</div>
+      <div class="ph" style="--c:var(--sky)"><span>🎨</span>Coloring &amp; Words</div>
+      <div class="ph" style="--c:var(--leaf)"><span>🎤</span>Sing Along</div>
+      <div class="ph" style="--c:var(--grape)"><span>🧩</span>Word Games</div>
+      <div class="ph" style="--c:var(--sun);color:var(--ink)"><span>🏅</span>Show &amp; Tell</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="daftar">
+  <div class="wrap reg">
+    <div class="reg-info reveal">
+      <div class="sec-head" style="text-align:left;margin:0"><div class="kicker">Pendaftaran</div></div>
+      <h2>Yuk, ajak si kecil bergabung! 🎒</h2>
+      <p>Isi formulir di samping, lalu pesan pendaftaran akan langsung terkirim ke WhatsApp pengelola. Kelas percobaan pertama <b>gratis</b>.</p>
+      <ul class="contact">
+        <li>📍 <span>Jl. Contoh No. 1, Kecamatan, Kabupaten</span></li>
+        <li>📱 <span>0812-0000-0000 (WhatsApp)</span></li>
+        <li>🕒 <span>Senin – Minggu, 08.00 – 17.00 WIB</span></li>
+      </ul>
+    </div>
+    <form id="regForm" class="reveal">
+      <label for="fParent">Nama orang tua</label>
+      <input id="fParent" required placeholder="cth. Ibu Sari">
+      <label for="fChild">Nama anak</label>
+      <input id="fChild" required placeholder="cth. Dafa">
+      <label for="fLevel">Kelas / usia anak</label>
+      <select id="fLevel" required>
+        <option value="">— pilih —</option>
+        <option>Little Stars (TK)</option>
+        <option>Young Explorers (SD 1–3)</option>
+        <option>Super Readers (SD 4–6)</option>
+      </select>
+      <label for="fNote">Catatan (opsional)</label>
+      <textarea id="fNote" rows="3" placeholder="cth. ingin ikut kelas percobaan hari Sabtu"></textarea>
+      <button class="btn btn-main" type="submit">📲 Kirim via WhatsApp</button>
+      <p class="form-note">Nomor WhatsApp tujuan diatur di bagian script (variabel <code>WA_NUMBER</code>).</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="logo">📖</span>Rumah Baca Ceria</div>
+    <p>Membaca membuka jendela dunia — <i>Reading opens the window to the world.</i></p>
+    <p style="margin-top:8px;opacity:.7">© 2026 Rumah Baca Ceria · Template demo oleh Borneo Inspire</p>
+  </div>
+</footer>
+
+<script>
+  // ====== PENGATURAN — ganti sesuai kebutuhan ======
+  const WA_NUMBER = "6281200000000"; // format internasional tanpa +
+
+  // ====== FLASHCARDS ======
+  const decks = {
+    "🐾 Animals": [["🐱","Cat","kucing"],["🐶","Dog","anjing"],["🐟","Fish","ikan"],["🐦","Bird","burung"],["🐘","Elephant","gajah"],["🐒","Monkey","monyet"]],
+    "🍎 Fruits": [["🍎","Apple","apel"],["🍌","Banana","pisang"],["🍊","Orange","jeruk"],["🍇","Grapes","anggur"],["🍉","Watermelon","semangka"],["🥭","Mango","mangga"]],
+    "🎨 Colors": [["🔴","Red","merah"],["🔵","Blue","biru"],["🟢","Green","hijau"],["🟡","Yellow","kuning"],["🟣","Purple","ungu"],["⚫","Black","hitam"]],
+    "🔢 Numbers": [["1️⃣","One","satu"],["2️⃣","Two","dua"],["3️⃣","Three","tiga"],["4️⃣","Four","empat"],["5️⃣","Five","lima"],["🔟","Ten","sepuluh"]],
+    "🏠 At Home": [["🛏️","Bed","tempat tidur"],["🪑","Chair","kursi"],["🚪","Door","pintu"],["📺","Television","televisi"],["🧸","Toy","mainan"],["📚","Book","buku"]]
+  };
+
+  function speak(text){
+    try{
+      if(!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; u.rate = .8; u.pitch = 1.1;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  const tabsEl = document.getElementById("tabs");
+  const flashEl = document.getElementById("flash");
+  function renderDeck(name){
+    [...tabsEl.children].forEach(b=>b.classList.toggle("active", b.dataset.name===name));
+    flashEl.innerHTML = decks[name].map(([e,en,id])=>`
+      <button class="flash" data-word="${en}" aria-label="Kartu ${id}">
+        <div class="flash-inner">
+          <div class="face front">${e}<small>ketuk aku</small></div>
+          <div class="face back"><b>${en}</b><span>${id}</span></div>
+        </div>
+      </button>`).join("");
+  }
+  Object.keys(decks).forEach((name,i)=>{
+    const b=document.createElement("button");
+    b.className="tab"; b.textContent=name; b.dataset.name=name;
+    b.onclick=()=>renderDeck(name);
+    tabsEl.appendChild(b);
+  });
+  flashEl.addEventListener("click", e=>{
+    const card = e.target.closest(".flash"); if(!card) return;
+    card.classList.toggle("flipped");
+    if(card.classList.contains("flipped")) speak(card.dataset.word);
+  });
+  renderDeck(Object.keys(decks)[0]);
+
+  // ====== QUIZ ======
+  const all = Object.values(decks).flat().filter(x=>!/\d|🔟/.test(x[0]));
+  let qList=[], qi=0, score=0;
+  function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+  function newQuiz(){ qList = shuffle(all).slice(0,5); qi=0; score=0; showQ(); }
+  function showQ(){
+    const [e,en] = qList[qi];
+    document.getElementById("qEmoji").textContent = e;
+    document.getElementById("qCount").textContent = `Soal ${qi+1}/5`;
+    document.getElementById("qStars").textContent = "★".repeat(score) + "☆".repeat(5-score);
+    const wrong = shuffle(all.filter(x=>x[1]!==en)).slice(0,3).map(x=>x[1]);
+    const opts = shuffle([en,...wrong]);
+    const box = document.getElementById("qOpts");
+    box.innerHTML = opts.map(o=>`<button class="opt">${o}</button>`).join("");
+    box.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      box.querySelectorAll(".opt").forEach(b=>{b.disabled=true; if(b.textContent===en) b.classList.add("right")});
+      if(btn.textContent===en){ score++; speak("Great job! " + en); }
+      else { btn.classList.add("wrong"); speak("It is " + en); }
+      document.getElementById("qStars").textContent = "★".repeat(score) + "☆".repeat(5-score);
+      setTimeout(()=>{
+        qi++;
+        if(qi<5) showQ();
+        else{
+          document.getElementById("qEmoji").textContent = score>=4?"🏆":score>=2?"🌟":"💪";
+          box.innerHTML = `<button class="opt" style="grid-column:span 2" id="again">Skor ${score}/5 — Main lagi 🔁</button>`;
+          document.getElementById("again").onclick=newQuiz;
+          document.getElementById("qCount").textContent = score>=4?"Excellent!":score>=2?"Good job!":"Keep trying!";
+        }
+      }, 1300);
+    });
+  }
+  newQuiz();
+
+  // ====== FORM → WHATSAPP ======
+  document.getElementById("regForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const v = id=>document.getElementById(id).value.trim();
+    const msg = `Halo Rumah Baca Ceria 👋\nSaya ingin mendaftarkan anak saya:\n\n• Nama orang tua: ${v("fParent")}\n• Nama anak: ${v("fChild")}\n• Kelas: ${v("fLevel")}\n• Catatan: ${v("fNote")||"-"}\n\nTerima kasih 🙏`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+
+  // ====== REVEAL ON SCROLL ======
+  const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  document.querySelectorAll(".menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("open"));
+</script>
+</body>
+</html>
